@@ -31,7 +31,8 @@ tap=commandzero/tools
 formula_name=$tap/$formula
 formula_file=$root/Formula/$formula.rb
 tap_root=$(brew --repo "$tap")
-if ! cmp -s -- "$formula_file" "$tap_root/Formula/$formula.rb"; then
+tap_formula_file=$tap_root/Formula/$formula.rb
+if ! cmp -s -- "$formula_file" "$tap_formula_file"; then
   echo "Install the candidate checkout as $tap in a disposable Homebrew environment." >&2
   exit 1
 fi
@@ -61,7 +62,7 @@ verify_bottle_receipt() {
 
 case "$mode" in
   archive)
-    brew style "$formula_file"
+    brew style "$tap_formula_file"
     brew install "$formula_name"
     brew test "$formula_name"
     ;;
