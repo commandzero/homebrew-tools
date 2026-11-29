@@ -88,8 +88,9 @@ case "$mode" in
       --root-url https://github.com/commandzero/homebrew-tools/releases/download/bottles "$formula_name"
     bottles=(tq--*.bottle.tar.gz)
     [[ ${#bottles[@]} -eq 1 && -f ${bottles[0]} ]]
-    brew uninstall "$formula_name"
-    # Developer mode trusts brew's locally generated artifact.
+    HOMEBREW_NO_AUTOREMOVE=1 brew uninstall "$formula_name"
+    # A local path does not grant the formula trust of a qualified install.
+    brew trust --formula "$formula_name"
     HOMEBREW_DEVELOPER=1 brew install --force-bottle "$PWD/${bottles[0]}"
     brew test "$formula_name"
     binary=$(brew --prefix "$formula_name")/bin/tq
