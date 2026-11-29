@@ -5,6 +5,7 @@ on:
     paths:
       - Formula/tless.rb
       - .github/workflows/tless-install.yml
+      - scripts/formula-test.sh
 
 permissions:
   contents: read
@@ -22,13 +23,10 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
     steps:
       - name: Set up candidate Homebrew tap
+        id: homebrew
         uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c # 2026.07.10.1
         with:
           stable: true
-      - name: Check formula style
-        run: brew style Formula/tless.rb
       - name: Install and test published release archive
-        run: |
-          brew install commandzero/tools/tless
-          brew test commandzero/tools/tless
-          brew uninstall commandzero/tools/tless
+        working-directory: ${{ steps.homebrew.outputs.repository-path }}
+        run: bash scripts/formula-test.sh archive tless

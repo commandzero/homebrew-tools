@@ -1,8 +1,8 @@
 class Skillator < Formula
   desc "Terminal UI and CLI for managing agent skills across Git repositories"
   homepage "https://github.com/commandzero/skillator"
-  url "https://github.com/commandzero/skillator/releases/download/v0.1.0/skillator-v0.1.0-aarch64-apple-darwin.tar.gz"
-  sha256 "16494d9b383f531a389601af3a0661b7396f809d28b2fe06738bbd5f365c0267"
+  url "https://github.com/commandzero/skillator/releases/download/v0.1.1/skillator-v0.1.1-aarch64-apple-darwin.tar.gz"
+  sha256 "f2492ab2230b12af46616bd15a5cdf4f93a36b16e82fe68b16683270d583dc9a"
   license "MIT"
 
   on_macos do
@@ -11,21 +11,22 @@ class Skillator < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/commandzero/skillator/releases/download/v0.1.0/skillator-v0.1.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "ac08d1b41b83805b9ec6f82e84b9cfdecf0653deb3e661b778a83c02b24c6b7a"
+      url "https://github.com/commandzero/skillator/releases/download/v0.1.1/skillator-v0.1.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "28bcd13fecf9991e6f7b097de7cde55c9e425d607fd2464b648b4164c9d478d6"
     end
     on_intel do
-      url "https://github.com/commandzero/skillator/releases/download/v0.1.0/skillator-v0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "83b125e322a6edf0a14580e4f88dbc3eaef00247ddb018184f8bf686efcdf2be"
+      url "https://github.com/commandzero/skillator/releases/download/v0.1.1/skillator-v0.1.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "9eb399d8bcf941b1c78649397623ed9ed124a715205be57064160d7a874df055"
     end
   end
 
   def install
-    bin.install Dir["skillator-v#{version}-*"].fetch(0) => "skillator"
+    bin.install "skillator"
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/skillator --version")
+    assert_match "--hosts", shell_output("#{bin}/skillator library rsync --help")
     (testpath/"library/example/SKILL.md").write <<~EOS
       ---
       name: example
