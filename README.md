@@ -19,8 +19,9 @@ brew install tview
 - [`tq`](https://github.com/commandzero/tq) runs jq-style queries over TOON,
   YAML, JSON, and JSON Lines.
 - [`skillator`](https://github.com/commandzero/skillator) manages agent skills
-  across Git repositories with a terminal UI and CLI. Version 0.1.0 installs
-  prebuilt binaries for Linux amd64, Linux arm64, and macOS arm64 only.
+  across Git repositories with a terminal UI and CLI. Version 0.1.1 adds
+  library sync and offers prebuilt binaries for macOS 14+ arm64 and Ubuntu
+  24.04+ Linux amd64 and arm64. Library transfers require SSH and compatible rsync.
 - [`tless`](https://github.com/commandzero/tless) views JSON, YAML, and TOON in
   the terminal. Version 0.2.2 installs prebuilt binaries for Linux amd64,
   Linux arm64, macOS Intel, and macOS arm64.
@@ -28,6 +29,31 @@ brew install tview
   SQLite data in the terminal. Version 0.1.1 includes saved views and clipboard
   support, with archives for macOS 14+ arm64 and Ubuntu 24.04+ Linux amd64/arm64
   (glibc 2.39+). Intel macOS and a source-build fallback are not supported.
+
+## Local formula validation
+
+Use a disposable macOS or Linux Homebrew environment. The formula test installs
+and removes the selected candidate, and refuses to replace an existing keg.
+After committing the candidate in a checkout available to that environment,
+register it as the tap and run the matching check from the candidate checkout.
+
+~~~sh
+brew tap commandzero/tools "file://$PWD"
+bash scripts/formula-test.sh archive skillator
+bash scripts/formula-test.sh archive tless
+bash scripts/formula-test.sh archive tview
+bash scripts/formula-test.sh published-bottle
+bash scripts/formula-test.sh build-bottle /tmp/tq-candidate-bottle "$(uname -m)"
+~~~
+
+The last command builds, pours, and tests one tq bottle in an empty output
+directory. Run it on macOS arm64 or Ubuntu 24.04 x86-64 or arm64, as
+appropriate for the desired artifact. Published tq bottle tests use the same
+hosts and check the pour receipt. Release archive tests use macOS arm64 and
+Ubuntu 24.04 x86-64 or arm64, plus macOS Intel for tless. Use a separate
+disposable Homebrew environment for each target and record its OS, architecture,
+and Homebrew version. The tap's install and bottle workflows call this entry
+point.
 
 ## Bottles
 
@@ -65,7 +91,7 @@ the x86_64 Linux SSH host and either the arm64 Linux SSH host or
 Docker Desktop, then run:
 
 ```bash
-scripts/build-bottles.sh
+scripts/bottles-build.sh
 ```
 
 The script writes bottle archives and metadata to `dist/bottles`, then merges
