@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["bottles/**"]
-    paths: [".github/workflows/tq-bottles.yml", "scripts/formula-test.sh"]
+    paths: [".github/workflows/tq-bottles.yml", "Formula/tq.rb", "scripts/formula-test.sh"]
 
 permissions:
   contents: read

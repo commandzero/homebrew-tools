@@ -7,6 +7,7 @@ class Skillator < Formula
 
   on_macos do
     depends_on arch: :arm64
+    depends_on macos: :sonoma
   end
 
   on_linux do
