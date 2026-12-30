@@ -1,6 +1,6 @@
 # commandzero Homebrew tap
 
-Homebrew formulae for commandzero tools.
+Homebrew formulae and casks for CommandZero tools.
 
 ## Install
 
@@ -12,6 +12,15 @@ brew install tq
 brew install skillator
 brew install tless
 brew install tview
+```
+
+## Casks
+
+[pxvt](https://commandzero.com/pxvt/) is a terminal emulator for Apple silicon
+Macs. To install the notarized beta in Applications, run
+
+```bash
+brew install --cask commandzero/tools/pxvt
 ```
 
 ## Formulae
